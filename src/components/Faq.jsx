@@ -30,7 +30,7 @@ const faqs = [
 
 // Printable ASCII characters used for the scramble
 const CHARS =
-  '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
+  '01'
 
 const rand = () => CHARS[Math.floor(Math.random() * CHARS.length)]
 
