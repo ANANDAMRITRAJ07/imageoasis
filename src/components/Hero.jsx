@@ -127,7 +127,7 @@ export default function Hero() {
           <AsciiStatue src="/statue.jpg" label="Christ the Redeemer" />
           <p className="label mt-3 text-center text-white/35">
             Christ the Redeemer
-            <span className="hidden [@media(hover:hover)]:inline">
+            <span className="[@media(hover:hover)]:inline">
               {' '}
               · Move your cursor to light it
             </span>
