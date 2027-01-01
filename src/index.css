@@ -22,24 +22,28 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* no accidental sideways scroll, and sticky still works */
 }
 
-/* Condensed headlines, like the reference */
-.display {
-  font-weight: 800;
-  font-stretch: 72%;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.94;
-}
+/* In the components layer so Tailwind size classes can override them */
+@layer components {
+  /* Condensed headlines, like the reference */
+  .display {
+    font-weight: 800;
+    font-stretch: 72%;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.94;
+  }
 
-/* Small wide uppercase labels */
-.label {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  font-stretch: 112%;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  /* Small wide uppercase labels */
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-stretch: 112%;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 }
 
 :focus-visible {

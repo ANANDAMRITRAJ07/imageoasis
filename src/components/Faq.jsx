@@ -144,8 +144,9 @@ export default function Faq() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             FAQ
           </p>
-          <h2 className="display max-w-[10ch] text-[clamp(2.2rem,4.6vw,4.25rem)]">
-            Questions, answered
+          <h2 className="display text-[clamp(1.6rem,8.3vw,3rem)] lg:text-[clamp(2.2rem,4.6vw,4.25rem)]">
+            <span className="lg:block">Questions, </span>
+            <span className="lg:block">answered</span>
           </h2>
         </div>
 

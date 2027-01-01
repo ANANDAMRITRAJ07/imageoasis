@@ -53,7 +53,7 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 items-center gap-10 px-5 pb-8 pt-28 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
+        <div className="min-w-0">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -67,9 +67,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="display max-w-[13ch] text-[clamp(2.4rem,5vw,4.75rem)]"
+            className="display text-[clamp(1.9rem,10vw,3.75rem)] lg:text-[clamp(2.5rem,4.4vw,4.75rem)]"
           >
-            The best wallpaper sites, in one place
+            <span className="block">The best </span>
+            <span className="block">wallpaper sites, </span>
+            <span className="block">in one place</span>
           </motion.h1>
 
           <motion.p
@@ -103,11 +105,14 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <ul className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-white/15 pt-5">
+          {/* Each item stays on one line: text scales down on small phones */}
+          <ul className="mt-12 grid max-w-md grid-cols-3 gap-3 border-t border-white/15 pt-5 sm:gap-6">
             {facts.map(([n, t]) => (
-              <li key={n}>
+              <li key={n} className="min-w-0">
                 <span className="label block text-white/35">{n}</span>
-                <span className="label mt-2 block text-white/80">{t}</span>
+                <span className="label mt-2 block whitespace-nowrap text-[clamp(7.5px,2.3vw,11px)] tracking-[0.03em] text-white/80 sm:tracking-[0.08em]">
+                  {t}
+                </span>
               </li>
             ))}
           </ul>
@@ -119,9 +124,13 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.3 }}
           className="mx-auto w-full min-w-0 max-w-[640px] lg:ml-auto lg:mr-0"
         >
-          <AsciiStatue src="/statue.png" label="Christ the Redeemer" />
+          <AsciiStatue src="/statue.jpg" label="Christ the Redeemer" />
           <p className="label mt-3 text-center text-white/35">
-            Christ the Redeemer · move your cursor to light it
+            Christ the Redeemer
+            <span className="hidden [@media(hover:hover)]:inline">
+              {' '}
+              · Move your cursor to light it
+            </span>
           </p>
         </motion.div>
       </div>

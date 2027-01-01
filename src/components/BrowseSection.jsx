@@ -62,7 +62,7 @@ export default function BrowseSection({ sites, onVisit }) {
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           All sites
         </p>
-        <h2 className="display max-w-[16ch] text-[clamp(2.2rem,5vw,4.5rem)]">
+        <h2 className="display max-w-[20ch] text-[clamp(2rem,8.4vw,4.5rem)]">
           Find the right place for your next wallpaper
         </h2>
 
@@ -78,8 +78,8 @@ export default function BrowseSection({ sites, onVisit }) {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name, type, price or size: space, free, 4K..."
-              aria-label="Search wallpaper sites"
+              placeholder="Search: space, free, 4K..."
+              aria-label="Search wallpaper sites by name, type, price or size"
               className="h-12 w-full rounded-[4px] border border-ink/20 bg-transparent pl-11 pr-11 text-sm outline-none transition placeholder:text-muted focus:border-ink [&::-webkit-search-cancel-button]:hidden"
             />
             {search && (
@@ -99,7 +99,7 @@ export default function BrowseSection({ sites, onVisit }) {
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               aria-label="Sort sites"
-              className="label cursor-pointer bg-transparent outline-none"
+              className="label min-w-0 flex-1 cursor-pointer bg-transparent outline-none"
             >
               {sorts.map(([value, name]) => (
                 <option key={value} value={value}>

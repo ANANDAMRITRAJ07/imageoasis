@@ -11,7 +11,7 @@ export default function SuggestSection() {
   return (
     <section id="suggest" className="scroll-mt-4 px-5 pb-6 pt-6 sm:px-8">
       <div
-        className="mx-auto grid max-w-[1600px] gap-10 rounded-2xl p-8 text-black sm:p-12 lg:grid-cols-[1fr_1.1fr]"
+        className="mx-auto grid max-w-[1600px] gap-10 rounded-2xl p-6 text-black sm:p-12 lg:grid-cols-[1fr_1.1fr]"
         style={{
           background:
             'linear-gradient(135deg, #ffe7da 0%, #ffcdb2 55%, #ffb38a 100%)',
@@ -22,8 +22,9 @@ export default function SuggestSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-black" />
             Suggest a site
           </p>
-          <h2 className="display max-w-[11ch] text-[clamp(2.2rem,4.6vw,4.25rem)]">
-            Know a great wallpaper site?
+          <h2 className="display text-[clamp(1.9rem,9vw,3.25rem)] lg:text-[clamp(2.2rem,4.4vw,4.25rem)]">
+            <span className="block">Know a great </span>
+            <span className="block">wallpaper site?</span>
           </h2>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-black/65">
             Tell us about it and we&rsquo;ll take a look. We add sites with a

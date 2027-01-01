@@ -26,13 +26,15 @@ const ringMask =
 export default function Footer() {
   return (
     <footer className="bg-[#0a0a0a] text-white">
-      <div className="mx-auto max-w-[1600px] px-5 pt-20 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
-          <h2 className="display max-w-[10ch] text-[clamp(2.6rem,6vw,5.5rem)]">
-            Find your next wallpaper.
+      <div className="mx-auto max-w-[1600px] px-5 pt-16 sm:px-8 sm:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <h2 className="display text-[clamp(2.2rem,10.5vw,3.75rem)] lg:text-[clamp(2.6rem,5.2vw,5.5rem)]">
+            <span className="block">Find your next </span>
+            <span className="block">wallpaper.</span>
           </h2>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:justify-items-start">
+          {/* Stacked and left-aligned on phones, side by side from tablet up */}
+          <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-x-14 sm:gap-y-10 lg:justify-end">
             {cols.map(([title, links]) => (
               <div key={title}>
                 <p className="label mb-4 text-white/40">{title}</p>
@@ -41,7 +43,7 @@ export default function Footer() {
                     <li key={label}>
                       <Link
                         to={to}
-                        className="text-sm text-white/80 transition hover:text-accent"
+                        className="whitespace-nowrap text-sm text-white/80 transition hover:text-accent"
                       >
                         {label}
                       </Link>
@@ -54,7 +56,7 @@ export default function Footer() {
               <p className="label mb-4 text-white/40">Contact</p>
               <a
                 href={`mailto:${site.email}`}
-                className="break-all text-sm text-white/80 transition hover:text-accent"
+                className="whitespace-nowrap text-sm text-white/80 transition hover:text-accent"
               >
                 {site.email}
               </a>
@@ -62,7 +64,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col justify-between gap-3 border-t border-white/15 py-6 text-white/45 sm:flex-row">
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/15 py-6 text-white/45 sm:mt-20 sm:flex-row">
           <p className="label">
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
