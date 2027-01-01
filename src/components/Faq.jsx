@@ -60,7 +60,7 @@ function ScrambleText({ text, active }) {
     }
 
     const len = text.length
-    const duration = Math.min(2000, Math.max(1100, 700 + len * 9))
+    const duration = Math.min(2000, Math.max(1100, 700 + len * 12))
     const hold = 250 // everything stays scrambled for a moment first
     const start = performance.now()
     let raf = 0
@@ -99,7 +99,7 @@ function ScrambleText({ text, active }) {
       </span>
       <span className="absolute inset-0" aria-hidden="true">
         {text.slice(0, state.n)}
-        <span className="text-accent">{state.tail}</span>
+        <span className="text-ink/40">{state.tail}</span>
       </span>
     </>
   )
