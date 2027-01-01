@@ -1,3 +1,4 @@
+import { useLayoutEffect, useState } from 'react'
 import { Plus } from 'lucide-react'
 
 const faqs = [
@@ -27,6 +28,113 @@ const faqs = [
   ],
 ]
 
+// Printable ASCII characters used for the scramble
+const CHARS =
+  '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
+
+const rand = () => CHARS[Math.floor(Math.random() * CHARS.length)]
+
+// Random characters for everything from position `from` onward (spaces stay)
+function scramble(text, from) {
+  let out = ''
+  for (let i = from; i < text.length; i++) {
+    out += text[i] === ' ' ? ' ' : rand()
+  }
+  return out
+}
+
+function ScrambleText({ text, active }) {
+  // null = show the real text. Otherwise: how many letters are revealed
+  // so far, and the random characters for the rest.
+  const [state, setState] = useState(null)
+
+  // Layout effect so the scramble appears before the first paint (no flash)
+  useLayoutEffect(() => {
+    if (!active) {
+      setState(null)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setState(null)
+      return
+    }
+
+    const len = text.length
+    const duration = Math.min(2000, Math.max(1100, 700 + len * 9))
+    const hold = 250 // everything stays scrambled for a moment first
+    const start = performance.now()
+    let raf = 0
+    let last = 0
+
+    setState({ n: 0, tail: scramble(text, 0) })
+
+    const tick = (now) => {
+      const t = now - start
+      if (t >= duration) {
+        setState(null)
+        return
+      }
+      if (now - last > 40) {
+        last = now
+        const p = Math.max(0, (t - hold) / (duration - hold))
+        const n = Math.floor(p * len)
+        setState({ n, tail: scramble(text, n) })
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, text])
+
+  if (!state) return <>{text}</>
+
+  return (
+    <>
+      {/* Screen readers get the real answer, never the scramble */}
+      <span className="sr-only">{text}</span>
+      {/* Invisible copy keeps the height the same while decoding */}
+      <span className="invisible" aria-hidden="true">
+        {text}
+      </span>
+      <span className="absolute inset-0" aria-hidden="true">
+        {text.slice(0, state.n)}
+        <span className="text-accent">{state.tail}</span>
+      </span>
+    </>
+  )
+}
+
+function FaqItem({ index, q, a }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <details
+      className="group"
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-5 py-5 [&::-webkit-details-marker]:hidden">
+        <span className="label w-6 shrink-0 text-muted">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span className="flex-1 text-lg font-semibold">{q}</span>
+        <Plus
+          size={20}
+          strokeWidth={1.75}
+          className="shrink-0 transition duration-300 group-open:rotate-45"
+        />
+      </summary>
+
+      <p className="pb-6 pl-11 pr-8 text-[15px] leading-relaxed text-muted">
+        <span className="relative block">
+          <ScrambleText text={a} active={open} />
+        </span>
+      </p>
+    </details>
+  )
+}
+
 export default function Faq() {
   return (
     <section id="faq" className="scroll-mt-4 border-t border-line py-24">
@@ -43,22 +151,7 @@ export default function Faq() {
 
         <div className="divide-y divide-line border-y border-line">
           {faqs.map(([q, a], i) => (
-            <details key={q} className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-5 py-5 [&::-webkit-details-marker]:hidden">
-                <span className="label w-6 shrink-0 text-muted">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="flex-1 text-lg font-semibold">{q}</span>
-                <Plus
-                  size={20}
-                  strokeWidth={1.75}
-                  className="shrink-0 transition duration-300 group-open:rotate-45"
-                />
-              </summary>
-              <p className="pb-6 pl-11 pr-8 text-[15px] leading-relaxed text-muted">
-                {a}
-              </p>
-            </details>
+            <FaqItem key={q} index={i} q={q} a={a} />
           ))}
         </div>
       </div>
