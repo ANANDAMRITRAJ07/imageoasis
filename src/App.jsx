@@ -80,7 +80,7 @@ export default function App() {
         ) : isHome ? (
           <>
             <Hero />
-            <Statement />
+            <Statement sites={sites} />
             {!loading && (
               <>
                 <TopPicks sites={picks} onVisit={handleVisit} />
