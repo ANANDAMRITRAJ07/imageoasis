@@ -124,7 +124,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.3 }}
           className="mx-auto w-full min-w-0 max-w-[640px] lg:ml-auto lg:mr-0"
         >
-          <AsciiStatue src="/statue.jpg" label="Christ the Redeemer" />
+          <AsciiStatue src="/statue.png" label="Christ the Redeemer" />
           <p className="label mt-3 text-center text-white/35">
             Christ the Redeemer
             <span className="[@media(hover:hover)]:inline">
