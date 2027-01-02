@@ -1,9 +1,10 @@
 import { useLayoutEffect, useState } from 'react'
 import { Plus } from 'lucide-react'
+import { site } from '../data/site'
 
 const faqs = [
   [
-    'What is Image Oasis?',
+    `What is ${site.name}?`,
     'A hand-picked directory of websites where you can find great wallpapers for your phone and desktop. We link you to them, and the wallpapers live on those sites.',
   ],
   [
@@ -28,9 +29,8 @@ const faqs = [
   ],
 ]
 
-// Printable ASCII characters used for the scramble
-const CHARS =
-  '01'
+// Characters used for the scramble (binary look)
+const CHARS = '01'
 
 const rand = () => CHARS[Math.floor(Math.random() * CHARS.length)]
 

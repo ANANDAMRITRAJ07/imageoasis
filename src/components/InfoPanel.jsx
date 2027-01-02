@@ -1,4 +1,5 @@
 import DirectoryIllustration from './DirectoryIllustration'
+import { site } from '../data/site'
 
 const mask = 'radial-gradient(ellipse at 75% 50%, #000, transparent 70%)'
 
@@ -39,7 +40,7 @@ export default function InfoPanel() {
                 <span className="lg:block">so you don&rsquo;t have to.</span>
               </h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/60">
-                Image Oasis is a short list of places with a good selection,
+                {site.name} is a short list of places with a good selection,
                 clear categories and high-resolution downloads. Know one we
                 missed?
               </p>

@@ -1,4 +1,6 @@
-const text = 'Found by Image Oasis. Picked by you. '
+import { site } from '../data/site'
+
+const text = `Found by ${site.name}. Picked by you. `
 
 export default function BigMarquee() {
   return (

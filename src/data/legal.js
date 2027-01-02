@@ -5,7 +5,7 @@ export const privacy = {
   title: 'Privacy policy',
   metaTitle: `Privacy policy | ${site.name}`,
   description: `How ${site.name} handles your information.`,
-  intro: `${site.name} is a directory of wallpaper sites. We collect very little information. This page explains what we collect, why, and which other services are involved.`,
+  intro: `${site.name} is a directory of wallpaper sites, run by ${site.author.name} (${site.publisher}). We collect very little information. This page explains what we collect, why, and which other services are involved.`,
   sections: [
     {
       title: 'What we collect',
@@ -89,7 +89,7 @@ export const terms = {
   title: 'Terms of use',
   metaTitle: `Terms of use | ${site.name}`,
   description: `The terms for using ${site.name}.`,
-  intro: `By using ${site.name} you agree to these terms. If you do not agree, please do not use the site.`,
+  intro: `${site.name} is run by ${site.author.name} (${site.publisher}). By using the site you agree to these terms. If you do not agree, please do not use the site.`,
   sections: [
     {
       title: 'What we are',

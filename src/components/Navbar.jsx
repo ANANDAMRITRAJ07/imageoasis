@@ -1,4 +1,5 @@
 import { Link } from '../lib/router'
+import { site } from '../data/site'
 
 const links = [
   ['Sites', '/#browse'],
@@ -11,7 +12,7 @@ export default function Navbar() {
     <header className="absolute inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-4 sm:px-8">
         <Link to="/" className="display text-2xl text-white">
-          Image Oasis
+          {site.name}
         </Link>
 
         <nav className="flex items-center gap-8" aria-label="Main">

@@ -16,13 +16,13 @@ import { useSites } from './hooks/useSites'
 import { usePageMeta } from './hooks/usePageMeta'
 import { usePath, Link } from './lib/router'
 import { privacy, terms } from './data/legal'
+import { site } from './data/site'
 
 const docs = { '/privacy': privacy, '/terms': terms }
 
 const home = {
-  title: 'Image Oasis | The best wallpaper sites, in one place',
-  description:
-    'Image Oasis is a hand-picked directory of the best wallpaper sites for your phone and desktop.',
+  title: `${site.name} | ${site.tagline}`,
+  description: site.description,
 }
 
 export default function App() {
@@ -40,7 +40,7 @@ export default function App() {
       : isHome
         ? { ...home, path: '/' }
         : {
-            title: 'Page not found | Image Oasis',
+            title: `Page not found | ${site.name}`,
             description: home.description,
             path: '/',
           }

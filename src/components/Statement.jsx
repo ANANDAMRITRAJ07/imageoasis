@@ -7,25 +7,13 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion'
+import { site } from '../data/site'
 
 // a: true makes the word land in the orange accent
 const words = [
-  { t: 'For' },
-  { t: 'anyone' },
-  { t: 'with' },
-  { t: 'a' },
-  { t: 'screen' },
-  { t: 'to' },
-  { t: 'fill.' },
-  { t: 'Image', a: true },
-  { t: 'Oasis', a: true },
-  { t: 'finds' },
-  { t: 'the' },
-  { t: 'site.' },
-  { t: 'You' },
-  { t: 'pick' },
-  { t: 'the' },
-  { t: 'wallpaper.' },
+  ...'For anyone with a screen to fill.'.split(' ').map((t) => ({ t })),
+  ...site.name.split(' ').map((t) => ({ t, a: true })),
+  ...'finds the site. You pick the wallpaper.'.split(' ').map((t) => ({ t })),
 ]
 
 const steps = [
@@ -182,7 +170,7 @@ function Pinned({ sites }) {
   return (
     <section
       ref={ref}
-      aria-label="What Image Oasis does"
+      aria-label="What this site does"
       className="relative h-[240vh]"
     >
       <div className="sticky top-0 flex h-screen flex-col [justify-content:safe_center] py-10">
@@ -202,7 +190,7 @@ function Flow({ sites, reduce }) {
 
   return (
     <section
-      aria-label="What Image Oasis does"
+      aria-label="What this site does"
       className="relative py-20 sm:py-24"
     >
       <Body
